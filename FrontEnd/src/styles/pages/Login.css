@@ -1,0 +1,93 @@
+﻿/* Styles for Login */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.login-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 20px;
+  text-align: center;
+}
+
+.login-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.login-subtitle {
+  color: #5e6b7d;
+  font-weight: 500;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(92vw, 420px);
+  margin-top: 30px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.login-remember {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0px 0 16px;
+}
+
+.login-remember p {
+  color: #5e6b7d;
+  font-size: 0.95rem;
+  margin-top: 19px;
+}
+ label {
+  margin-bottom: 10px;
+}
+.reg-link{
+  color: #0067c8;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+footer{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.login-links{
+  margin-top: 18px;
+  display: flex;
+  gap: 1rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.login-footer{
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  align-items: center;
+}
+.login-footer p{
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+.login-end{
+  margin-top: 10px;
+  color: #5e6b7d;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
