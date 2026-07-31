@@ -1,6 +1,6 @@
 ﻿import { useState } from "react";
 import "../styles/pages/Register.css";
-import Navbar from "../components/Navbar";
+import Navbar1 from "../components/Navbar1";
 import Input from "../components/Input";
 import Select from "../components/select";
 import Button from "../components/Button";
@@ -56,7 +56,7 @@ function Register() {
 
   return (
     <div className="top">
-      <Navbar />
+      <Navbar1 />
 
       <section>
         <span className="top-a">Create Student Account</span>

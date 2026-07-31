@@ -37,6 +37,8 @@ function LandingPage() {
           </div>
         </section>
 
+
+
         <section className="integrated-section">
           <h2>Integrated Dashboard</h2>
           <p>

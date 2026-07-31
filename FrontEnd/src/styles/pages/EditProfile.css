@@ -1,2 +1,10 @@
 ﻿/* Styles for EditProfile */
-
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.back-button{
+  margin-top: 100px;
+  
+}
