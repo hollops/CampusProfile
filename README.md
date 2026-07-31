@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 # CampusProfile
 
+=======
+>>>>>>> 743d4d2c9b00149c5846d2c47e2be755bc513f59
 CampusProfile is a student registration and profile management web application built with React on the frontend and Express on the backend.
 
 ## Features
