@@ -14,6 +14,38 @@ exports.getStudentById = (req, res) => {
   res.json(student);
 };
 
+exports.updateStudentProfile = (req, res) => {
+  const studentId = Number(req.params.id);
+  const student = students.find((item) => item.id === studentId);
+
+  if (!student) {
+    return res.status(404).json({ message: 'Student not found' });
+  }
+
+  const {
+    Fullname,
+    matricnumber,
+    faculty,
+    Department,
+    Level,
+    Universityemail,
+    password,
+  } = req.body;
+
+  if (Fullname !== undefined) student.Fullname = Fullname;
+  if (matricnumber !== undefined) student.matricnumber = matricnumber;
+  if (faculty !== undefined) student.faculty = faculty;
+  if (Department !== undefined) student.Department = Department;
+  if (Level !== undefined) student.Level = Level;
+  if (Universityemail !== undefined) student.Universityemail = Universityemail;
+  if (password) student.password = password;
+
+  res.status(200).json({
+    message: 'Student updated successfully',
+    student,
+  });
+};
+
 exports.loginStudent = (req, res) => {
   const { Universityemail, password } = req.body;
 
