@@ -1,25 +1,20 @@
-const express = require('express');
-const studentRoutes = require('./routes/studentRoutes');
+const express = require("express");
+const server = express();
 
-const app = express();
-const port = process.env.PORT || 5000;
+const dotenv = require("dotenv");
+const studentRoutes = require("./Routes/studentRoutes");
+const authRoutes = require("./Routes/authRoutes");
 
-app.use((req, res, next) => {
-  res.header('Access-Control-Allow-Origin', '*');
-  res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept');
-  res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS');
+dotenv.config();
 
-  if (req.method === 'OPTIONS') {
-    return res.sendStatus(200);
-  }
+server.use(express.json());
+server.use("/students", studentRoutes);
+server.use("/auth", authRoutes);
 
-  next();
-});
+const connectDB = require("./Config/databaseConfig");
+connectDB(); // Connect to MongoDB
 
-app.use(express.json());
-app.use('/api', studentRoutes);
-
-app.listen(port, () => {
+const port = process.env.PORT || 4000;
+server.listen(port, () => {
   console.log(`Server running on port ${port}`);
 });
-
