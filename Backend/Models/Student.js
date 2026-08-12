@@ -1,37 +1,46 @@
 const mongoose = require("mongoose");
 
-const studentSchema = new mongoose.Schema({
-  Fullname: {
-    type: String,
-    require: true,
-  },
+const studentSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
 
-  matricnumber: {
-    type: Number,
-    require: true,
-  },
+    Fullname: {
+      type: String,
+      required: true,
+    },
 
-  faculty: {
-    type: String,
-    require: true,
-  },
+    matricnumber: {
+      type: String,
+      required: true,
+    },
 
-  Department: {
-    type: String,
-    require: true,
-  },
+    faculty: {
+      type: String,
+      required: true,
+    },
 
-  Level: {
-    type: Number,
-    require: true,
-  },
+    Department: {
+      type: String,
+      required: true,
+    },
 
-  Universityemail: {
-    type: String,
-    require: true,
-  },
-} ,{timestamps:true} );
+    Level: {
+      type: String,
+      required: true,
+    },
 
-const Student  = mongoose.model('Student', studentSchema);
+    Universityemail: {
+      type: String,
+      required: true,
+    },
+  },
+  { timestamps: true },
+);
+
+const Student = mongoose.model("Student", studentSchema);
 
 module.exports = Student;

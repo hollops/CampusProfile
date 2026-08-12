@@ -8,7 +8,13 @@ import Button from '../components/Button';
 import LoginFooter from '../components/LoginFooter';
 
 function EditProfile() {
-  const getStoredStudent = () => JSON.parse(localStorage.getItem('studentData') || '{}');
+  const getStoredStudent = () => {
+    try {
+      return JSON.parse(localStorage.getItem('studentData') || '{}');
+    } catch {
+      return {};
+    }
+  };
 
   const [formData, setFormData] = useState({
     id: '',
@@ -24,10 +30,11 @@ function EditProfile() {
 
   useEffect(() => {
     const student = getStoredStudent();
+    const studentId = student.id || student._id;
 
-    if (student && student.id) {
+    if (studentId) {
       setFormData({
-        id: student.id,
+        id: studentId,
         Fullname: student.Fullname || '',
         matricnumber: student.matricnumber || '',
         faculty: student.faculty || '',
@@ -46,8 +53,10 @@ function EditProfile() {
 
   const handleCancel = () => {
     const student = getStoredStudent();
+    const studentId = student.id || student._id || '';
+
     setFormData({
-      id: student.id || '',
+      id: studentId,
       Fullname: student.Fullname || '',
       matricnumber: student.matricnumber || '',
       faculty: student.faculty || '',
@@ -62,7 +71,7 @@ function EditProfile() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const studentId = formData.id || getStoredStudent().id;
+    const studentId = formData.id || getStoredStudent().id || getStoredStudent()._id;
 
     if (!studentId) {
       setMessage({ text: 'Student id not found. Please log in again.', type: 'error' });
@@ -75,7 +84,7 @@ function EditProfile() {
         delete payload.password;
       }
 
-      const res = await fetch(`http://localhost:5000/api/students/${studentId}`, {
+      const res = await fetch(`http://localhost:5000/students/updatestudent/${studentId}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
@@ -124,7 +133,7 @@ function EditProfile() {
         <div className="form-section">
           <div className="edit-profile-header">
             <h1>Edit Profile</h1>
-            <Button className="back-button" onClick={() => window.history.back()}>
+            <Button type="button" className="back-button" onClick={() => window.history.back()}>
               Back to Dashboard
             </Button>
           </div>

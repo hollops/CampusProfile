@@ -25,16 +25,26 @@ function Register() {
 
   const handleSubmit = async () => {
     try {
-      const res = await fetch("http://localhost:5000/api/createstudentprofile", {
+      const authResponse = await fetch("http://localhost:5000/auth/createuser", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          email: formData.Universityemail,
+          password: formData.password,
+          role: "student",
+          Fullname: formData.Fullname,
+          matricnumber: formData.matricnumber,
+          faculty: formData.faculty,
+          Department: formData.Department,
+          Level: formData.Level,
+          Universityemail: formData.Universityemail,
+        }),
       });
 
-      const data = await res.json();
+      const authData = await authResponse.json();
 
-      if (!res.ok) {
-        throw new Error(data.message || "Failed to create account");
+      if (!authResponse.ok) {
+        throw new Error(authData.message || "Failed to create user account");
       }
 
       setMessage("Account created successfully!");
@@ -47,7 +57,7 @@ function Register() {
         Universityemail: "",
         password: "",
       });
-      console.log("Saved student:", data);
+      console.log("Saved user and student:", authData);
     } catch (error) {
       setMessage(error.message);
       console.error("Error saving student:", error);

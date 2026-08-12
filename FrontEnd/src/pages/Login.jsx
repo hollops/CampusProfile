@@ -19,13 +19,13 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:5000/api/login', {
+      const response = await fetch('http://localhost:5000/auth/loginuser', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          Universityemail: email,
+          email: email,
           password: password,
         }),
       });
@@ -38,9 +38,17 @@ function Login() {
       }
 
       setSuccess('Login successful!');
-      
-      // Store student data in localStorage for future use
-      localStorage.setItem('studentData', JSON.stringify(data.student));
+
+      const student = data.student || {
+        Fullname: '',
+        Universityemail: email,
+        matricnumber: '',
+        faculty: '',
+        Department: '',
+        Level: '',
+      };
+
+      localStorage.setItem('studentData', JSON.stringify(student));
       if (rememberMe) {
         localStorage.setItem('rememberEmail', email);
       }

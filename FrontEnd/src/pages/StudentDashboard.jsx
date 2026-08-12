@@ -5,7 +5,13 @@ import StudentDashboardFooter from '../components/studashboardFooter';
 import { Link } from "react-router-dom";
 
 function StudentDashboard() {
-  const studentData = JSON.parse(localStorage.getItem('studentData')) || {};
+  const studentData = (() => {
+    try {
+      return JSON.parse(localStorage.getItem('studentData')) || {};
+    } catch {
+      return {};
+    }
+  })();
 
   const handleLogout = () => {
     localStorage.removeItem('studentData');
