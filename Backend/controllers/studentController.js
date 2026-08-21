@@ -91,6 +91,82 @@ exports.getAllStudents = async (req, res) => {
   }
 };
 
+exports.getStudentStats = async (req, res) => {
+  try {
+    const now = new Date();
+    const startOfToday = new Date(now);
+    startOfToday.setHours(0, 0, 0, 0);
+
+    const endOfToday = new Date(now);
+    endOfToday.setHours(23, 59, 59, 999);
+
+    const [totalAll, totalToday, departments, levels] = await Promise.all([
+      Student.countDocuments(),
+      Student.countDocuments({
+        createdAt: {
+          $gte: startOfToday,
+          $lte: endOfToday,
+        },
+      }),
+      Student.aggregate([
+        {
+          $match: {
+            createdAt: {
+              $gte: startOfToday,
+              $lte: endOfToday,
+            },
+          },
+        },
+        {
+          $group: {
+            _id: "$Department",
+            count: { $sum: 1 },
+          },
+        },
+        { $sort: { count: -1, _id: 1 } },
+      ]),
+      Student.aggregate([
+        {
+          $match: {
+            createdAt: {
+              $gte: startOfToday,
+              $lte: endOfToday,
+            },
+          },
+        },
+        {
+          $group: {
+            _id: "$Level",
+            count: { $sum: 1 },
+          },
+        },
+        { $sort: { count: -1, _id: 1 } },
+      ]),
+    ]);
+
+    res.status(200).json({
+      message: "Student stats fetched successfully",
+      stats: {
+        totalAll,
+        totalToday,
+        departments: departments.map((item) => ({
+          name: item._id || "Unknown",
+          count: item.count,
+        })),
+        levels: levels.map((item) => ({
+          name: item._id || "Unknown",
+          count: item.count,
+        })),
+      },
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error fetching student stats",
+      error: error.message,
+    });
+  }
+};
+
 exports.getStudentById = async (req, res) => {
   try {
     const { id } = req.params;

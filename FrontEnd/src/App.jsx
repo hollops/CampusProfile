@@ -1,5 +1,6 @@
 ﻿import { BrowserRouter, Route, Routes } from "react-router-dom";
 import AdminDashboard from "./pages/AdminDashboard";
+import AdminLogin from "./pages/AdminLogin";
 import EditProfile from "./pages/EditProfile";
 import LandingPage from "./pages/LandingPage";
 import Login from "./pages/Login";
@@ -20,6 +21,7 @@ function App() {
         <Route path="/student/dashboard" element={<StudentDashboard />} />
         <Route path="/student/profile" element={<StudentProfile />} />
         <Route path="/student/profile/edit" element={<EditProfile />} />
+        <Route path="/admin/login" element={<AdminLogin />} />
         <Route path="/admin/dashboard" element={<AdminDashboard />} />
         <Route path="/admin/students" element={<Students />} />
         <Route path="/admin/students/:studentId" element={<StudentDetails />} />
