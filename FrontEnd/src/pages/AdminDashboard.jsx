@@ -1,5 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 import StatCard from '../components/StatCard';
+import StudentTable from './StudentTable';
+import RegisterFooter from '../components/RegisterFooter';
 import { getStudentStats } from '../services/studentApi';
 import Navbar1 from '../components/Navbar1';
 import SearchBar from '../components/SearchBar';
@@ -17,28 +19,41 @@ function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const loadStats = async () => {
-    try {
-      const response = await getStudentStats();
-      const nextStats = {
-        ...defaultStats,
-        ...(response?.stats || {}),
-      };
-      setStats(nextStats);
-      setError('');
-    } catch (err) {
-      console.error('Error fetching student stats:', err);
-      setError('Unable to load live student statistics.');
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
-    loadStats();
+    let isMounted = true;
 
-    const intervalId = setInterval(loadStats, 10000);
-    return () => clearInterval(intervalId);
+    const startLoading = async () => {
+      try {
+        const response = await getStudentStats();
+        if (!isMounted) return;
+
+        const nextStats = {
+          ...defaultStats,
+          ...(response?.stats || {}),
+        };
+        setStats(nextStats);
+        setError('');
+      } catch (err) {
+        if (!isMounted) return;
+        console.error('Error fetching student stats:', err);
+        setError('Unable to load live student statistics.');
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void startLoading();
+
+    const intervalId = setInterval(() => {
+      void startLoading();
+    }, 10000);
+
+    return () => {
+      isMounted = false;
+      clearInterval(intervalId);
+    };
   }, []);
 
   return (
@@ -85,6 +100,9 @@ function AdminDashboard() {
           accent="orange"
         />
       </section>
+
+      <StudentTable/>
+      <RegisterFooter/>
     </main>
   );
 }
